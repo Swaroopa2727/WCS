@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCS – Finish and Submit</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body class="page-step3">
+
+  <div class="wcs-watermark" aria-hidden="true"></div>
+
+  <div class="wcs-wrapper">
+
+    <!-- Header -->
+    <header class="wcs-header-banner" role="banner">
+      <div class="wcs-header-inner">
+        <div class="wcs-logo-area">
+          <img src="assets/images/WCS-Logo.png" alt="Wildlife Conservation Society Logo" class="wcs-logo" />
+        </div>
+        <div class="wcs-portal-title">
+          <span>Wildlife Conservation Society</span>
+          Subrecipient Collaboration Portal
+        </div>
+      </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="wcs-navbar" role="navigation" aria-label="Main navigation">
+      <div class="wcs-nav-tabs">
+        <a class="wcs-nav-tab active" href="dashboard.html">My Dashboard</a>
+        <a class="wcs-nav-tab" href="#">Subawards</a>
+      </div>
+      <div class="wcs-language-selector">
+        <label for="langSelect">Change Language:</label>
+        <select id="langSelect" aria-label="Select language">
+          <option value="en" selected>English</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+        </select>
+      </div>
+    </nav>
+
+    <!-- Fixed page subheader -->
+    <div class="wcs-page-subheader">
+      <h1 class="wcs-page-title">Finish and Submit</h1>
+      <p class="wcs-user-bar">
+        Welcome <strong>[User name]</strong> |
+        <a href="#" class="logout-link">Logout <i class="bi bi-power"></i></a>
+      </p>
+    </div>
+
+    <!-- Fixed stepper -->
+    <div class="wcs-stepper-bar" role="list" aria-label="Form steps">
+      <div class="wcs-stepper">
+        <div class="wcs-step" role="listitem">
+          <div class="wcs-step-circle">1</div>
+          <span class="wcs-step-label">Basic Setup Info</span>
+        </div>
+        <div class="wcs-step" role="listitem">
+          <div class="wcs-step-circle">2</div>
+          <span class="wcs-step-label">Subrecipient vs. Contractor Assessment</span>
+        </div>
+        <div class="wcs-step active" role="listitem">
+          <div class="wcs-step-circle">3</div>
+          <span class="wcs-step-label">Finish and Submit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <main class="wcs-main wcs-main--step container" role="main">
+
+      <div class="wcs-note-bar">
+        <span class="wcs-mandatory-note">* Mandatory</span>
+        Note: You have classified this entity as a subrecipient. Complete the following information, providing estimates where necessary. For the questionnaire, please indicate which segments your subrecipient will be required to complete.
+      </div>
+
+      <div class="wcs-form-card">
+
+        <div class="wcs-section-heading">Additional Subaward Information</div>
+
+        <div class="wcs-form-row">
+          <div class="wcs-form-group">
+            <label for="subawardAmount">Estimated Subaward Amount<span class="req">*</span></label>
+            <input type="text" id="subawardAmount" class="wcs-form-control" />
+          </div>
+          <div></div>
+        </div>
+
+        <div class="wcs-form-row">
+          <div class="wcs-form-group">
+            <label for="subawardTitle">Proposed Subaward Title<span class="req">*</span></label>
+            <input type="text" id="subawardTitle" class="wcs-form-control" />
+          </div>
+          <div></div>
+        </div>
+
+        <div class="wcs-form-row">
+          <div class="wcs-form-group">
+            <label for="subrecipientEmail">Subrecipient Email<span class="req">*</span></label>
+            <input type="email" id="subrecipientEmail" class="wcs-form-control" />
+          </div>
+          <div></div>
+        </div>
+
+        <div class="wcs-form-row">
+          <div class="wcs-form-group">
+            <label for="subawardType">Proposed Subaward Type<span class="req">*</span></label>
+            <select id="subawardType" class="wcs-form-control">
+              <option value="">--Select Subaward Type--</option>
+              <option>Grant</option>
+              <option>Cooperative Agreement</option>
+              <option>Fixed Amount Award</option>
+              <option>Cost Reimbursement</option>
+            </select>
+          </div>
+          <div></div>
+        </div>
+
+        <div class="wcs-form-group" style="margin-bottom:0.4rem;">
+          <label>Questionnaire<span class="req">*</span></label>
+        </div>
+        <div class="wcs-questionnaire-grid">
+          <label class="wcs-check-item"><input type="checkbox" name="questionnaire" value="governance" /> Governance &amp; Risk Management</label>
+          <label class="wcs-check-item"><input type="checkbox" name="questionnaire" value="hr" /> Human Resources</label>
+          <label class="wcs-check-item"><input type="checkbox" name="questionnaire" value="accounting" /> Accounting &amp; Finance</label>
+          <label class="wcs-check-item"><input type="checkbox" name="questionnaire" value="audit" /> Audit</label>
+          <label class="wcs-check-item">
+            <input type="checkbox" name="questionnaire" value="procurement" /> Procurement
+            <i class="bi bi-question-circle-fill wcs-help-icon" title="Includes procurement and subawards travel"></i>
+          </label>
+          <label class="wcs-check-item">
+            <input type="checkbox" name="questionnaire" value="subawards" /> Subawards
+            <i class="bi bi-question-circle-fill wcs-help-icon" title="Includes subaward management information"></i>
+          </label>
+          <label class="wcs-check-item"><input type="checkbox" name="questionnaire" value="conduct" /> Conduct &amp; Ethical Behavior</label>
+        </div>
+
+        <hr class="wcs-divider" />
+
+        <div class="wcs-prepared-heading">Prepared By</div>
+        <div class="wcs-prepared-row">
+          <label for="preparedName">Name<span class="req">*</span></label>
+          <input type="text" id="preparedName" class="wcs-form-control" value="Process Manager Name" />
+          <label for="preparedDate">Date<span class="req">*</span></label>
+          <input type="text" id="preparedDate" class="wcs-form-control" placeholder="MM/DD/YYYY" />
+        </div>
+
+        <div class="wcs-btn-row">
+          <button class="wcs-btn" onclick="window.location.href='pm_step2_assessment.html'">Back</button>
+          <button class="wcs-btn" onclick="window.location.href='dashboard.html'">Submit</button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer class="wcs-footer" role="contentinfo">
+      <div class="wcs-footer-inner">
+        <div class="wcs-footer-center">
+          <p class="wcs-footer-org">Wildlife Conservation Society</p>
+          <p class="wcs-footer-address">2300 Southern Boulevard Bronx, New York 10460</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="wcs-footer-disclaimer" role="note">
+    <p><strong>Disclaimer:</strong> For subawards issued prior to [date], only the master data is reflected in this portal; supporting documentation has not been uploaded.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmPVhuvOT8px1N9fQX+7k/0NHKX" crossorigin="anonymous"></script>
+</body>
+</html>

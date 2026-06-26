@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCS – Subrecipient Collaboration Portal</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Custom Dashboard CSS -->
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+
+<body class="page-dashboard">
+
+  <!-- =========================================================
+       WATERMARK — fixed, behind body content only
+       ========================================================= -->
+  <div class="wcs-watermark" aria-hidden="true"></div>
+
+  <div class="wcs-wrapper">
+
+    <!-- =========================================================
+         HEADER BANNER — fixed at top
+         ========================================================= -->
+    <header class="wcs-header-banner" role="banner">
+      <div class="wcs-header-inner">
+        <!-- Logo -->
+        <div class="wcs-logo-area">
+          <img
+            src="assets/images/WCS-Logo.png"
+            alt="Wildlife Conservation Society Logo"
+            class="wcs-logo"
+          />
+        </div>
+
+        <!-- Portal Title -->
+        <div class="wcs-portal-title">
+          <span>Wildlife Conservation Society</span>
+          Subrecipient Collaboration Portal
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         NAVIGATION BAR — fixed below header
+         ========================================================= -->
+    <nav class="wcs-navbar" role="navigation" aria-label="Main navigation">
+      <div class="wcs-nav-tabs">
+        <a class="wcs-nav-tab active" href="#" aria-current="page">My Dashboard</a>
+        <a class="wcs-nav-tab" href="#">Subawards</a>
+      </div>
+
+      <div class="wcs-language-selector">
+        <label for="langSelect"> Change Language: </label>
+        <select id="langSelect" aria-label="Select language">
+          <option value="en" selected>English</option>
+          <option value="es">French</option>
+          <option value="fr">Spanish</option>
+        </select>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CONTENT
+         ========================================================= -->
+    <main class="wcs-main" role="main">
+
+      <!-- Dashboard Header Row -->
+      <div class="wcs-dashboard-header">
+        <h1 class="wcs-dashboard-title">My Dashboard</h1>
+        <!-- <p class="wcs-welcome-text">
+          Welcome, <strong>[User Name]</strong>
+        </p> -->
+        <p class="wcs-user-bar">
+        Welcome <strong>[User name]</strong> |
+        <a href="#" class="logout-link">Logout <i class="bi bi-power"></i></a>
+      </p>
+      </div>
+
+      <!-- Toolbar: Search + New Subaward -->
+      <div class="wcs-toolbar">
+        <div class="wcs-search-wrapper" role="search">
+          <input
+            type="search"
+            class="wcs-search-input"
+            id="subawardSearch"
+            placeholder="Search subawards…"
+            aria-label="Search subawards"
+          />
+          <button class="wcs-search-btn" type="button" aria-label="Submit search">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <a href="pm_step1_basic_setup.html" class="wcs-btn-primary" role="button">
+          Start a New Subaward
+        </a>
+      </div>
+
+      <!-- Data Table Card -->
+      <div class="wcs-table-card">
+        <div class="wcs-table-responsive">
+          <table class="wcs-table" aria-label="Subawards list">
+            <thead>
+              <tr>
+                <th scope="col">
+                  Subaward Code
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem; line-height:1;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem; line-height:1;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Subaward Title
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Subrecipient Organization Name
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Subrecipient Vendor Code
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Door Name
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Prime Award No
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Fund Code
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Grant Code
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Subaward Amount
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Start Date
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  End Date
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+                <th scope="col">
+                  Subaward Status
+                  <span class="sort-icon" aria-hidden="true">
+                    <i class="bi bi-caret-up-fill" style="font-size:0.55rem;"></i>
+                    <i class="bi bi-caret-down-fill" style="font-size:0.55rem;"></i>
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td class="cell-code"><a href="#">T1005</a></td>
+                <td>Wildlife Rescue</td>
+                <td class="cell-org"><a href="#">One Earth Conservation</a></td>
+                <td>650001</td>
+                <td>US Agency for International Developement</td>
+                <td>623-A-00-06-00067-00</td>
+                <td>340000</td>
+                <td>111221</td>
+                <td class="cell-amount">$225,000</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><span class="wcs-status wcs-status--indev">In-Development</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2125</a></td>
+                <td>Wildlife Habitat</td>
+                <td class="cell-org"><a href="#">Fundacion Vida Silvestre Argentina</a></td>
+                <td>650020</td>
+                <td>The Paul G. Allen Family FDN</td>
+                <td>08-DG-11132762-245</td>
+                <td>320000</td>
+                <td>111325</td>
+                <td class="cell-amount">$23,300</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><a href="#" class="wcs-status wcs-status--action">Action Needed</a></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2122</a></td>
+                <td>Climate Resilience</td>
+                <td class="cell-org"><a href="#">Yayasan Mattirotasi Mitra Lestari</a></td>
+                <td>650032</td>
+                <td>Kreditanstalt für Wiederaufbau (KFW)</td>
+                <td>F09AP00151</td>
+                <td>220000</td>
+                <td>111321</td>
+                <td class="cell-amount">$416,325</td>
+                <td class="cell-date">08/10/2021</td>
+                <td class="cell-date">05/22/2022</td>
+                <td><span class="wcs-status wcs-status--active">Active</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2123</a></td>
+                <td>Conservation</td>
+                <td class="cell-org"><a href="#">Ilbirs Foundation (WIRE X7904)</a></td>
+                <td>650097</td>
+                <td>Gordon and Betty Moore FDN</td>
+                <td>#AY80</td>
+                <td>450000</td>
+                <td>111954</td>
+                <td class="cell-amount">$56,221</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><span class="wcs-status wcs-status--indev">In-Development</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2111</a></td>
+                <td>Wildlife Research</td>
+                <td class="cell-org"><a href="#">Queens Botanical Garden</a></td>
+                <td>650033</td>
+                <td>Butler Conservation Fund, Inc.</td>
+                <td>96200-9-J273</td>
+                <td>620000</td>
+                <td>111874</td>
+                <td class="cell-amount">$225,000</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><a href="#" class="wcs-status wcs-status--action">Action Needed</a></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2106</a></td>
+                <td>Climate Action</td>
+                <td class="cell-org"><a href="#">Autonomous Non-Commercial Organization</a></td>
+                <td>650014</td>
+                <td>Cambodia Ministry of Environment</td>
+                <td>2221-54D</td>
+                <td>120000</td>
+                <td>111354</td>
+                <td class="cell-amount">$20,000</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><a href="#" class="wcs-status wcs-status--action">Action Needed</a></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2108</a></td>
+                <td>Wildlife Conflict</td>
+                <td class="cell-org"><a href="#">Support Her Enterprise Co. Ltd. (WIRE X5797)</a></td>
+                <td>650041</td>
+                <td>US Agency for International Development</td>
+                <td>#1112-1</td>
+                <td>490000</td>
+                <td>111321</td>
+                <td class="cell-amount">$56,221</td>
+                <td class="cell-date">04/01/2021</td>
+                <td class="cell-date">06/18/2022</td>
+                <td><span class="wcs-status wcs-status--active">Active</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2109</a></td>
+                <td>Bird Migration</td>
+                <td class="cell-org"><a href="#">Fauna &amp; Flora International (WIRE X2532 GBP)</a></td>
+                <td>650089</td>
+                <td>The Paul G. Allen Family FDN</td>
+                <td>954-88-87</td>
+                <td>430000</td>
+                <td>111954</td>
+                <td class="cell-amount">$125,523</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><span class="wcs-status wcs-status--indev">In-Development</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2109</a></td>
+                <td>Save Forest</td>
+                <td class="cell-org"><a href="#">Queens Botanical Garden</a></td>
+                <td>650029</td>
+                <td>Rockefeller Philanthropy Advisors</td>
+                <td>F11AP00207</td>
+                <td>540000</td>
+                <td>111554</td>
+                <td class="cell-amount">$22,245</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><a href="#" class="wcs-status wcs-status--action">Action Needed</a></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2111</a></td>
+                <td>Anti-Poaching</td>
+                <td class="cell-org"><a href="#">New York Hall of Science</a></td>
+                <td>650031</td>
+                <td>US National Aeronautics &amp; Space</td>
+                <td>AF44411221</td>
+                <td>660000</td>
+                <td>111124</td>
+                <td class="cell-amount">$48,332</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><span class="wcs-status wcs-status--indev">In-Development</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2110</a></td>
+                <td>Wildlife Rescue</td>
+                <td class="cell-org"><a href="#">Rare, Inc.</a></td>
+                <td>650023</td>
+                <td>Stockholm University</td>
+                <td>8552-87</td>
+                <td>320000</td>
+                <td>111332</td>
+                <td class="cell-amount">$88,659</td>
+                <td class="cell-date">04/01/2021</td>
+                <td class="cell-date">04/01/2021</td>
+                <td><span class="wcs-status wcs-status--active">Active</span></td>
+              </tr>
+
+              <tr>
+                <td class="cell-code"><a href="#">T2105</a></td>
+                <td>Protected Area</td>
+                <td class="cell-org"><a href="#">World Hope International</a></td>
+                <td>650058</td>
+                <td>Bloomberg Philanthropies</td>
+                <td>#652-00</td>
+                <td>950000</td>
+                <td>111213</td>
+                <td class="cell-amount">$26,551</td>
+                <td class="cell-date"></td>
+                <td class="cell-date"></td>
+                <td><a href="#" class="wcs-status wcs-status--action">Action Needed</a></td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer: Disclaimer + Pagination -->
+        <div class="wcs-table-footer">
+          <p class="wcs-disclaimer-table">
+            <strong>Disclaimer:</strong>
+            Subaward codes with the prefix 'T' are temporary and used for subawards under development
+          </p>
+
+          <nav class="wcs-pagination" aria-label="Table pagination">
+            <a href="#" class="wcs-page-btn disabled" aria-label="First page">
+              <i class="bi bi-chevron-double-left"></i>
+            </a>
+            <a href="#" class="wcs-page-btn disabled" aria-label="Previous page">
+              <i class="bi bi-chevron-left"></i>
+            </a>
+            <a href="#" class="wcs-page-btn active" aria-current="page" aria-label="Page 1">1</a>
+            <a href="#" class="wcs-page-btn" aria-label="Page 2">2</a>
+            <a href="#" class="wcs-page-btn" aria-label="Next page">
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="#" class="wcs-page-btn" aria-label="Last page">
+              <i class="bi bi-chevron-double-right"></i>
+            </a>
+          </nav>
+        </div>
+      </div><!-- /.wcs-table-card -->
+
+    </main><!-- /.wcs-main -->
+
+    <!-- =========================================================
+         FOOTER — scrolls with page content
+         ========================================================= -->
+    <footer class="wcs-footer" role="contentinfo">
+      <div class="wcs-footer-inner">
+        <!-- Center text -->
+        <div class="wcs-footer-center">
+          <p class="wcs-footer-org">Wildlife Conservation Society</p>
+          <p class="wcs-footer-address">2300 Southern Boulevard Bronx, New York 10460</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.wcs-wrapper -->
+
+  <!-- =========================================================
+       FOOTER DISCLAIMER — fixed at very bottom of viewport
+       ========================================================= -->
+  <div class="wcs-footer-disclaimer" role="note" aria-label="Important disclaimer">
+    <p>
+      <strong>Disclaimer:</strong>
+      For subawards issued prior to [date], only the master data is reflected in this portal;
+      supporting documentation has not been uploaded.
+    </p>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmPVhuvOT8px1N9fQX+7k/0NHKX"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Minimal UI interactions -->
+  <script>
+    // Search filter (live, client-side)
+    document.getElementById('subawardSearch').addEventListener('input', function () {
+      const query = this.value.toLowerCase().trim();
+      const rows  = document.querySelectorAll('.wcs-table tbody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+
+    // Sortable column headers
+    document.querySelectorAll('.wcs-table thead th').forEach((th, colIndex) => {
+      let ascending = true;
+      th.addEventListener('click', () => {
+        const tbody = th.closest('table').querySelector('tbody');
+        const rows  = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((a, b) => {
+          const aText = (a.cells[colIndex]?.textContent || '').trim().toLowerCase();
+          const bText = (b.cells[colIndex]?.textContent || '').trim().toLowerCase();
+          return ascending ? aText.localeCompare(bText) : bText.localeCompare(aText);
+        });
+        ascending = !ascending;
+        rows.forEach(row => tbody.appendChild(row));
+      });
+    });
+  </script>
+
+</body>
+</html>

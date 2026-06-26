@@ -1,0 +1,774 @@
+/* ============================================================
+   WCS Subrecipient Collaboration Portal — Master Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap');
+
+/* --- CSS Custom Properties --- */
+:root {
+  --color-teal-dark:    #1a5f5e;
+  --color-teal-mid:     #2a7d7b;
+  --color-teal-light:   #3a9e9b;
+  --color-teal-accent:  #4ec9c5;
+  --color-navy:         #0d2e38;
+  --color-white:        #ffffff;
+  --color-off-white:    #f4f9f9;
+  --color-text-primary: #1c2e30;
+  --color-text-muted:   #5a7a7d;
+  --color-border:       #d0e8e7;
+  --color-action-red:   #c0392b;
+  --color-active-green: #217a55;
+  --color-indev-gray:   #5a6e70;
+  --color-row-hover:    #eaf5f5;
+  --font-display:       'Merriweather', Georgia, serif;
+  --font-body:          'Inter', system-ui, sans-serif;
+  --radius-sm:          4px;
+  --radius-md:          8px;
+  --shadow-card:        0 2px 12px rgba(26, 95, 94, 0.12);
+  --shadow-table:       0 4px 24px rgba(13, 46, 56, 0.1);
+
+  --header-height:              140px;
+  --navbar-height:              40px;
+  --page-subheader-height:      40px; /* page title + user bar row */
+  --stepper-height:             72px; /* stepper strip */
+  --footer-disclaimer-height:   32px;
+
+  /* Total fixed top offset for main content on step pages */
+  --step-content-top: calc(
+    var(--header-height) +
+    var(--navbar-height) +
+    var(--page-subheader-height) +
+    var(--stepper-height)
+  );
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: calibri, sans-serif;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background-color: var(--color-off-white);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============================================================
+   WATERMARK
+   ============================================================ */
+.wcs-watermark {
+  position: fixed;
+  top: calc(var(--header-height) + var(--navbar-height));
+  left: 0; right: 0;
+  bottom: var(--footer-disclaimer-height);
+  background-image: url('../images/watermarks/watermark2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.055;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wcs-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--footer-disclaimer-height);
+}
+
+/* ============================================================
+   HEADER BANNER — fixed, top
+   ============================================================ */
+.wcs-header-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  width: 100%;
+  height: var(--header-height);
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Per-page header images — set via a class on <body> */
+body.page-dashboard    .wcs-header-banner { background-image: url('../images/headers/header1.jpg'); }
+body.page-step1        .wcs-header-banner { background-image: url('../images/headers/subrecipient_audit.jpg'); }
+body.page-step2        .wcs-header-banner { background-image: url('../images/headers/subrecipient_accountingandfinance.jpg'); }
+body.page-step3        .wcs-header-banner { background-image: url('../images/headers/subrecipient_organizationalinformation.jpg'); }
+
+.wcs-header-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.wcs-logo { height: 64px; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+
+.wcs-portal-title {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  text-align: right;
+  line-height: 1.3;
+}
+.wcs-portal-title span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   NAV BAR — fixed just below header
+   ============================================================ */
+.wcs-navbar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0; right: 0;
+  z-index: 200;
+  background: #2c8b7c;
+  padding: 0 1rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+}
+
+.wcs-nav-tabs { display: flex; height: 100%; }
+
+.wcs-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.4rem;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+.wcs-nav-tab:hover { color: var(--color-white); }
+.wcs-nav-tab.active { color: var(--color-white); background: #3db09e; }
+
+.wcs-language-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.85rem;
+}
+.wcs-language-selector select {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  outline: none;
+}
+.wcs-language-selector select:hover { background: rgba(255,255,255,0.2); }
+.wcs-language-selector select option { background: var(--color-teal-dark); color: var(--color-white); }
+
+/* ============================================================
+   PAGE SUBHEADER — fixed strip (page title + welcome/logout)
+   Only used on step pages
+   ============================================================ */
+.wcs-page-subheader {
+  position: fixed;
+  top: calc(var(--header-height) + var(--navbar-height));
+  left: 0;
+  right: 0;
+  z-index: 190;
+  height: var(--page-subheader-height);
+  background: var(--color-off-white);
+  /* border-bottom: 1px solid var(--color-border); */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+}
+.wcs-page-title {
+  /* font-family: calibri, sans-serif; */
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+.wcs-user-bar {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+.wcs-user-bar .logout-link {
+  color: #c0392b;
+  text-decoration: none;
+  font-weight: 600;
+}
+.wcs-user-bar .logout-link:hover { text-decoration: underline; }
+
+/* ============================================================
+   STEPPER — fixed strip below page subheader
+   Only used on step pages
+   ============================================================ */
+.wcs-stepper-bar {
+  position: fixed;
+  top: calc(var(--header-height) + var(--navbar-height) + var(--page-subheader-height));
+  left: 0;
+  right: 0;
+  z-index: 190;
+  height: var(--stepper-height);
+  background: var(--color-off-white);
+  /* border-bottom: 2px solid var(--color-border); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+}
+
+/* line connecting circles */
+.wcs-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+.wcs-stepper::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: calc(16.67% + 18px);
+  right: calc(16.67% + 18px);
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+.wcs-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+.wcs-step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wcs-step.active .wcs-step-circle {
+  background: #2c8b7c;
+  border-color: #2c8b7c;
+  color: #fff;
+}
+.wcs-step-label {
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+.wcs-step.active .wcs-step-label {
+  color: #2c8b7c;
+  font-weight: 600;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+
+/* Dashboard page: push below header + navbar only */
+.wcs-main {
+  flex: 1;
+  padding: 0.3rem 1rem;
+  margin-top: calc(var(--header-height) + var(--navbar-height));
+}
+
+/* Step pages: push below header + navbar + subheader + stepper */
+.wcs-main--step {
+  margin-top: var(--step-content-top);
+}
+
+/* ============================================================
+   DASHBOARD HEADER ROW
+   ============================================================ */
+.wcs-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.wcs-dashboard-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+.wcs-welcome-text { font-size: 0.9rem; }
+.wcs-welcome-text strong { font-weight: 600; }
+
+/* ============================================================
+   TOOLBAR (Search + CTA)
+   ============================================================ */
+.wcs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wcs-search-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex: 0 1 340px;
+  box-shadow: 0 1px 4px rgba(26,95,94,0.07);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.wcs-search-wrapper:focus-within {
+  border-color: var(--color-teal-mid);
+  box-shadow: 0 0 0 3px rgba(42,125,123,0.15);
+}
+.wcs-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+.wcs-search-input::placeholder { color: var(--color-text-muted); }
+
+.wcs-search-btn {
+  background: #2c8b7c;
+  border: none;
+  color: var(--color-white);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.wcs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #2c8b7c;
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.wcs-btn-primary:hover {
+  box-shadow: 0 4px 14px rgba(26,95,94,0.35);
+  transform: translateY(-1px);
+  color: var(--color-white);
+  text-decoration: none;
+}
+.wcs-btn-primary:active { transform: translateY(0); }
+
+/* ============================================================
+   TABLE CARD
+   ============================================================ */
+.wcs-table-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-table);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.wcs-table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.wcs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 900px;
+}
+.wcs-table thead tr { background: #2c8b7c; }
+.wcs-table thead th {
+  color: var(--color-white);
+  font-weight: 100;
+  font-size: 14px;
+  padding: 0.75rem 0.8rem;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  user-select: none;
+}
+.wcs-table thead th:last-child { border-right: none; }
+.wcs-table thead th .sort-icon {
+  display: inline-flex;
+  flex-direction: column;
+  margin-left: 4px;
+  vertical-align: middle;
+  opacity: 0.55;
+  gap: 1px;
+}
+.wcs-table thead th:hover .sort-icon { opacity: 1; }
+
+.wcs-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.15s;
+}
+.wcs-table tbody tr:nth-child(even) { background: #f8fcfc; }
+.wcs-table tbody tr:hover { background: var(--color-row-hover); }
+.wcs-table tbody td {
+  padding: 0.65rem 0.8rem;
+  vertical-align: middle;
+  color: var(--color-text-primary);
+  border-right: 1px solid rgba(208,232,231,0.5);
+}
+.wcs-table tbody td:last-child { border-right: none; }
+
+.cell-code a { color: #000; }
+.cell-code a:hover { text-decoration: underline; }
+.cell-org a { color: #080808; text-decoration: underline; }
+.cell-amount { color: var(--color-navy); font-variant-numeric: tabular-nums; }
+.cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-text-muted); }
+
+.wcs-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.wcs-status--action { color: #ef5b4b; cursor: pointer; }
+.wcs-status--action:hover { background: #f9cbc8; text-decoration: none; }
+
+/* ============================================================
+   TABLE FOOTER
+   ============================================================ */
+.wcs-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #f0f8f8;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.wcs-disclaimer-table { font-size: 14px; color: #ff1800; }
+.wcs-disclaimer-table strong { font-weight: 600; color: #ff1800; }
+
+.wcs-pagination { display: flex; align-items: center; gap: 0.25rem; }
+.wcs-page-btn {
+  width: 30px; height: 30px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.wcs-page-btn:hover { background: var(--color-teal-light); border-color: var(--color-teal-light); color: var(--color-white); }
+.wcs-page-btn.active { background: #2c8b7c; border-color: #2c8b7c; color: var(--color-white); font-weight: 700; }
+.wcs-page-btn.disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+/* ============================================================
+   FORM ELEMENTS (step pages)
+   ============================================================ */
+.wcs-note-bar {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+.wcs-mandatory-note {
+  float: right;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 500;
+}
+.wcs-note-bold { font-weight: 700; }
+
+.wcs-form-card {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 0.8rem;
+}
+
+.wcs-section-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c0392b;
+  margin-bottom: 0.9rem;
+}
+
+.wcs-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.55rem;
+}
+.wcs-form-group { display: flex; flex-direction: column; gap: 3px; }
+.wcs-form-group label { font-size: 14px; color: var(--color-text-primary); }
+.req { color: #c0392b; }
+
+.wcs-form-control {
+  border: 1px solid #c8dfe0;
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.7rem;
+  font-family: calibri, sans-serif;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.wcs-form-control:focus {
+  border-color: #2c8b7c;
+  box-shadow: 0 0 0 3px rgba(44,139,124,0.15);
+}
+select.wcs-form-control { appearance: auto; }
+.wcs-form-control[readonly] { background: #f0f8f8; color: var(--color-text-muted); }
+textarea.wcs-form-control { resize: vertical; min-height: 88px; }
+
+/* Radio / checkbox groups */
+.wcs-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.wcs-radio-group label,
+.wcs-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wcs-check-item input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: #2c8b7c;
+  cursor: pointer;
+}
+
+/* Inline question row */
+.wcs-form-question {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.wcs-form-question span { font-size: 14px; flex: 1; }
+
+/* Section boxes (assessment) */
+.wcs-section-box {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+  background: rgba(255,255,255,0.75);
+}
+.wcs-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c0392b;
+  margin-bottom: 0.65rem;
+}
+.wcs-assessment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.32rem 0;
+  border-bottom: 1px solid rgba(208,232,231,0.5);
+  gap: 1rem;
+}
+.wcs-assessment-row:last-child { border-bottom: none; }
+.wcs-assessment-row span { font-size: 13.5px; flex: 1; }
+.wcs-yn-group { display: flex; align-items: center; gap: 1.2rem; white-space: nowrap; }
+.wcs-yn-group label { display: flex; align-items: center; gap: 0.3rem; font-size: 14px; cursor: pointer; }
+
+/* Delegate row */
+.wcs-delegate-row {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  margin-bottom: 0.8rem;
+  gap: 30px;
+}
+.wcs-delegate-row > label { font-size: 14px; }
+
+/* Determination (Section 3) */
+.wcs-det-row { display: flex; align-items: center; gap: 2rem; margin-bottom: 0.7rem; }
+.wcs-det-row > label { font-size: 14px; white-space: nowrap; }
+.wcs-det-options { display: flex; gap: 1.5rem; }
+.wcs-det-options label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; font-size: 14px; }
+.wcs-justification-row { display: flex; align-items: flex-start; gap: 1rem; }
+.wcs-justification-row > span { font-size: 14px; white-space: nowrap; padding-top: 0.4rem; }
+
+/* Questionnaire grid */
+.wcs-questionnaire-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Prepared By row */
+.wcs-prepared-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c0392b;
+  margin: 0.9rem 0 0.6rem;
+}
+.wcs-prepared-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+.wcs-prepared-row label { font-size: 14px; white-space: nowrap; }
+
+.wcs-divider { border: none; border-top: 1px solid var(--color-border); margin: 0.9rem 0; }
+
+/* Action buttons */
+.wcs-btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+.wcs-btn {
+  padding: 0.42rem 2.2rem;
+  border-radius: var(--radius-sm);
+  font-family: calibri, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  background: #2c8b7c;
+  color: #fff;
+  transition: background 0.2s;
+}
+.wcs-btn:hover { background: #1a5f5e; }
+
+/* ============================================================
+   FOOTER — scrolls with content
+   ============================================================ */
+.wcs-footer { background: #2c8b7c; padding: 1rem; margin-top: auto; }
+.wcs-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.wcs-footer-center { text-align: center; flex: 1; }
+.wcs-footer-org { font-size: 14px; font-weight: 700; color: var(--color-white); margin-bottom: 2px; }
+.wcs-footer-address { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 0; }
+
+/* ============================================================
+   FOOTER DISCLAIMER — fixed at bottom
+   ============================================================ */
+.wcs-footer-disclaimer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgb(255 255 255 / 92%);
+  border-top: 1px solid rgba(200,0,0,0.2);
+  text-align: center;
+  height: var(--footer-disclaimer-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.wcs-footer-disclaimer p { font-size: 14px; color: rgb(255,0,0); margin: 0; }
+.wcs-footer-disclaimer strong { color: rgb(255,38,0); }
+
+/* ============================================================
+   HELP ICON
+   ============================================================ */
+.wcs-help-icon {
+  color: #2c8b7c;
+  font-size: 13px;
+  margin-left: 4px;
+  cursor: help;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 100px;
+    --stepper-height: 80px;
+  }
+  .wcs-logo { height: 44px; }
+  .wcs-portal-title { font-size: 1rem; }
+  .wcs-form-row { grid-template-columns: 1fr; }
+  .wcs-questionnaire-grid { grid-template-columns: 1fr; }
+  .wcs-prepared-row { grid-template-columns: 1fr; }
+  .wcs-toolbar { flex-direction: column; align-items: stretch; }
+  .wcs-search-wrapper { flex: 1 1 100%; }
+  .wcs-btn-primary { width: 100%; justify-content: center; }
+  .wcs-table-footer { flex-direction: column; align-items: flex-start; }
+  .wcs-footer-inner { flex-direction: column; align-items: center; text-align: center; }
+  .wcs-stepper-bar { padding: 0 0.5rem; }
+}
+@media (max-width: 480px) {
+  .wcs-portal-title { display: none; }
+  .wcs-language-selector label { display: none; }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:focus-visible { outline: 3px solid var(--color-teal-accent); outline-offset: 2px; }
